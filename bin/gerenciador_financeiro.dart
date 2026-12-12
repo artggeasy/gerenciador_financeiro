@@ -1,6 +1,9 @@
-import 'package:gerenciador_financeiro/gerenciador_financeiro.dart' as gerenciador_financeiro;
-import 'package:gerenciador_financeiro/movimentacao.dart';
+import 'package:gerenciador_financeiro/gerenciador.dart';
 void main(List<String> arguments) {
-  final m = Movimentacao(1, "energia", 200.0, "Despesa", "Boleto");
-  print(m.id);
+  final gerenciador = Gerenciador();
+  gerenciador.adicionar('Energia', 200.0, 'despesas', 'boleto');
+  gerenciador.adicionar('Deposito', 300.0, 'receita', 'pix');
+  for(var m in gerenciador.listar()){
+    print('${m.id} - ${m.descricao} - valor: ${m.valor} - tipo: ${m.tipo} - categoria ${m.categoria}');
+  }
 }
