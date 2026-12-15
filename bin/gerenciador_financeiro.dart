@@ -4,8 +4,6 @@ import 'interface.dart';
 
 Future<void> main(List<String> arguments) async {
   final gerenciador = Gerenciador();
-
-  // Dados fictícios iniciais para testes e demonstração
   gerenciador.adicionar('Salário Mensal', 3000.0, 'receita', 'salario');
   gerenciador.adicionar('Conta de Energia', 200.0, 'despesa', 'moradia');
   gerenciador.adicionar('Supermercado', 450.50, 'despesa', 'alimentacao');
