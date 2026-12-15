@@ -33,13 +33,21 @@ void exibirMenu() {
 
 void cadastrar(Gerenciador gerenciador, String tipo) {
   print('\n--- Registrar $tipo ---');
-  final descricao = lerTexto('Descrição');
-  final categoria = lerTexto('Categoria');
-  final textoValor = lerTexto('Valor (R\$)');
 
+  final descricao = lerTexto('Descrição');
+  if (descricao.isEmpty) {
+    throw Exception('A descrição não pode ser vazia.');
+  }
+
+  final categoria = lerTexto('Categoria');
+  if (categoria.isEmpty) {
+    throw Exception('A categoria não pode ser vazia.');
+  }
+
+  final textoValor = lerTexto('Valor (R\$)');
   final valor = double.tryParse(textoValor.replaceAll(',', '.'));
   if (valor == null) {
-    throw Exception('O valor deve ser numérico');
+    throw Exception('O valor deve ser numérico.');
   }
 
   final m = gerenciador.adicionar(descricao, valor, tipo, categoria);
